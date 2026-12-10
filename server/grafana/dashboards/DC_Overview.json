@@ -3491,6 +3491,18 @@
                 "to": 4
               },
               "type": "range"
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 5,
+                "to": 5,
+                "result": {
+                  "color": "red",
+                  "index": 5,
+                  "text": "Hardware Failure"
+                }
+              }
             }
           ],
           "thresholds": {
