@@ -1393,6 +1393,11 @@
                   "index": 3,
                   "text": "VM Passthrough"
                 },
+                "5": {
+                  "color": "red",
+                  "index": 5,
+                  "text": "Hardware Failure"
+                },
                 "6": {
                   "color": "orange",
                   "index": 4,

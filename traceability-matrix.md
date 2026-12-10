@@ -42,6 +42,8 @@ review metadata, not a substitute for fresh CI on the published head.
 
 Vast panel35 uses the same approved REQ-GPUALERT-003 behavior: `src/dc_overview/dashboards/Vast_Dashboard.json`, `dashboards/Vast_Dashboard.json`, both server Vast mirrors, `tests/test_gpu_collector_dashboard.py`, `tests/fixtures/gpu-state-pre-collector.json`, and the existing whole-dashboard preservation test in `tests/test_vast_occupancy_dashboard.py`. The original occupancy digest constants remain unchanged; only the three approved panel35 fields are restored to their captured baseline before that guard. Independent mechanical review is `.traceweaver/gpu-alerts-20261104/vast-state-review.md`.
 
+`test_dashboard_state_five_is_hardware_failure` verifies the REQ-GPUALERT-003 state `5` label across the shipped and mirrored DC Overview, Vast, and Exporter Details dashboards. The value mapping displays a red **Hardware Failure** label and retains the existing telemetry-unavailable label.
+
 
 ## Concise alert notification mapping
 

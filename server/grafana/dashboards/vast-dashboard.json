@@ -3372,6 +3372,18 @@
                   "text": "Telemetry unavailable"
                 }
               }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 5,
+                "to": 5,
+                "result": {
+                  "color": "red",
+                  "index": 4,
+                  "text": "Hardware Failure"
+                }
+              }
             }
           ],
           "thresholds": {

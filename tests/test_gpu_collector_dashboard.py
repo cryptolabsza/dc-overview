@@ -11,6 +11,42 @@ import yaml
 ROOT = Path(__file__).parents[1]
 
 
+@pytest.mark.parametrize("directory,name,panel_id", [
+    ("src/dc_overview/dashboards", "DC_Exporter_Details.json", 12),
+    ("src/dc_overview/dashboards", "DC_Overview.json", 11),
+    ("src/dc_overview/dashboards", "Vast_Dashboard.json", 35),
+    ("dashboards", "DC_Exporter_Details.json", 12),
+    ("dashboards", "DC_Overview.json", 11),
+    ("dashboards", "Vast_Dashboard.json", 35),
+    ("server/grafana/dashboards", "DC_Overview.json", 11),
+    ("server/grafana/dashboards", "Vast_Dashboard.json", 35),
+    ("server/grafana/dashboards", "dc-overview.json", 11),
+    ("server/grafana/dashboards", "vast-dashboard.json", 35),
+])
+# TRACEWEAVER: entrypoint=test_dashboard_state_five_is_hardware_failure; req=REQ-GPUALERT-003; trace=TRACE-GPUALERT-003; ver=VER-GPUALERT-003
+def test_dashboard_state_five_is_hardware_failure(directory, name, panel_id):
+    dashboard = json.loads((ROOT / directory / name).read_text())
+    panel = next(p for p in dashboard["panels"] if p.get("id") == panel_id)
+    mappings = panel["fieldConfig"]["defaults"]["mappings"]
+    results = []
+    indices = []
+    for mapping in mappings:
+        options = mapping["options"]
+        if mapping["type"] == "range":
+            indices.append(options["result"]["index"])
+            if options["from"] <= 5 <= options["to"]:
+                assert options["from"] == options["to"] == 5
+                results.append(options["result"])
+        elif mapping["type"] == "value":
+            indices.extend(value["index"] for value in options.values())
+            if "5" in options:
+                results.append(options["5"])
+    assert len(results) == 1
+    assert results[0]["text"] == "Hardware Failure"
+    assert results[0]["color"] == "red"
+    assert len(indices) == len(set(indices))
+
+
 @pytest.mark.parametrize("name,panel_id", [("DC_Exporter_Details.json", 12), ("DC_Overview.json", 11), ("Vast_Dashboard.json", 35)])
 def test_dashboard_distinguishes_synthetic_telemetry_failure(name, panel_id):
     packaged = ROOT / "src/dc_overview/dashboards" / name
